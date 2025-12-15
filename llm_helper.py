@@ -3,6 +3,10 @@ import json
 import sys
 from typing import List
 from litellm import completion
+import litellm
+
+# Disable telemetry to prevent hanging threads
+litellm.telemetry = False
 
 def extract_tags_from_text(text: str) -> List[str]:
     """

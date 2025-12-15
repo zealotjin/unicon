@@ -82,12 +82,21 @@ uv pip install -r requirements.txt
 
 ### Running the Server
 
+#### Option 1: MCP Mode (Stdio)
+Used by Claude Desktop, Cursor, and other MCP clients.
 ```bash
 # Ensure venv is activated
 source .venv/bin/activate
-
-# Run with MCP (using fastmcp)
 uv run server.py
+```
+
+#### Option 2: HTTP API Mode
+Run as a FastAPI server.
+```bash
+source .venv/bin/activate
+uv run server.py api
+# API will be available at http://0.0.0.0:8000
+# OpenAPI Docs at http://0.0.0.0:8000/docs
 ```
 
 ## Functional Requirements
