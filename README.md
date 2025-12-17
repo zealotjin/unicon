@@ -87,14 +87,14 @@ Used by Claude Desktop, Cursor, and other MCP clients.
 ```bash
 # Ensure venv is activated
 source .venv/bin/activate
-uv run server.py
+uv run src/server.py
 ```
 
 #### Option 2: HTTP API Mode
 Run as a FastAPI server.
 ```bash
 source .venv/bin/activate
-uv run server.py api
+uv run src/server.py api
 # API will be available at http://0.0.0.0:8000
 # OpenAPI Docs at http://0.0.0.0:8000/docs
 ```
