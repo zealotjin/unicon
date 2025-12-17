@@ -1,8 +1,10 @@
 import sqlite3
 import datetime
+import os
 from typing import List, Optional, Tuple
 
-DB_PATH = "context.db"
+# Use absolute path based on this file's directory
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "context.db")
 
 class DatabaseManager:
     def __init__(self, db_path: str = DB_PATH):

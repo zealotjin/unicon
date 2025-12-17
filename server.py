@@ -82,6 +82,13 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "api":
         print("Starting HTTP API Server...")
         uvicorn.run(app, host="0.0.0.0", port=8000)
+    elif len(sys.argv) > 1 and sys.argv[1] == "http":
+        print("Starting MCP Server (HTTP Streamable on port 8000)...", file=sys.stderr)
+        try:
+            mcp.run(transport="streamable-http")
+        except KeyboardInterrupt:
+            print("Server stopping...", file=sys.stderr)
+            sys.exit(0)
     else:
         print("Starting MCP Server (stdio)...", file=sys.stderr)
         try:

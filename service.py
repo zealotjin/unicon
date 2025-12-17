@@ -3,8 +3,8 @@ from database import DatabaseManager
 from llm_helper import extract_tags_from_text
 
 class ContextService:
-    def __init__(self, db_path: str = "context.db"):
-        self.db = DatabaseManager(db_path)
+    def __init__(self, db_path: str = None):
+        self.db = DatabaseManager(db_path) if db_path else DatabaseManager()
         self.db.initialize()
 
     def store(self, raw_value: str, tags: List[str], origin: Optional[str] = None) -> str:
